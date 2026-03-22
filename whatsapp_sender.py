@@ -21,9 +21,7 @@ def init_browser():
     wait = WebDriverWait(driver, 30)
 
     driver.get("https://web.whatsapp.com")
-    print("Attente WhatsApp Web...")
     wait.until(EC.presence_of_element_located((By.ID, "side")))
-    print("WhatsApp Web prêt !")
 
 def open_chat(phone):
     global driver, wait
@@ -48,7 +46,7 @@ def send_file(attachment_path):
     print("Path:", path)
 
     if not os.path.exists(path):
-        raise FileNotFoundError(f"Fichier introuvable : {path}")
+        raise FileNotFoundError(f"File not found : {path}")
 
     # 1) Cliquer sur le +
     plus_btn = wait.until(EC.element_to_be_clickable(
@@ -66,7 +64,6 @@ def send_file(attachment_path):
 
     # 3) Chercher tous les input file
     file_inputs = driver.find_elements(By.CSS_SELECTOR, "input[type='file']")
-    print("Nombre de input file trouvés :", len(file_inputs))
 
     # 4) Prendre celui pour les documents
     doc_input = None
@@ -76,15 +73,8 @@ def send_file(attachment_path):
             doc_input = inp
             break
 
-    # 5) si aucun trouvé, prendre le dernier en secours
-    if doc_input is None:
-        if not file_inputs:
-            raise Exception("Aucun input file trouvé après clic sur Document.")
-        doc_input = file_inputs[-1]
-
     # 6) Injecter le chemin du fichier
     doc_input.send_keys(path)
-    print("Chemin injecté dans l'input document")
     time.sleep(1)
 
     # 7) Cliquer sur envoyer
@@ -93,12 +83,10 @@ def send_file(attachment_path):
     ))
     send_btn.click()
     time.sleep(1)
-    print("Document envoyé !")
     
     # 8) Fermer la fenêtre Windows "Open"
     pyautogui.press("esc")
     time.sleep(1)
-    
     
 def close_browser():
     global driver
