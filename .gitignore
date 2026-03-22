@@ -1,2 +1,6 @@
 __pycache__
 config.txt
+built_exe.bat
+build
+dist
+WhatsAppSender.spec
