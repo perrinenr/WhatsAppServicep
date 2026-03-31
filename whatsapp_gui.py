@@ -161,6 +161,7 @@ class WhatsAppGUI(tk.Tk):
         except Exception as e:
             self.lbl_db.config(text="Config error", fg=RED)
             self._log(f"Cannot read config: {e}", "err")
+            
 
     def _toggle(self):
         if not self._running:
